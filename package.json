@@ -1,0 +1,216 @@
+{
+  "name": "bikeshed-extension",
+  "displayName": "Bikeshed Preview",
+  "description": "Edit Bikeshed (.bs) specs with a live preview to the side, like VS Code's Markdown preview.",
+  "version": "0.1.0",
+  "publisher": "arronei",
+  "author": {
+    "name": "Arron Eicholz",
+    "url": "https://github.com/arronei"
+  },
+  "license": "CC0-1.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arronei/bikeshed-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arronei/bikeshed-extension/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "bikeshed",
+    "spec",
+    "preview",
+    "w3c",
+    "csswg",
+    "whatwg"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onWebviewPanel:bikeshed.preview"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The preview runs Bikeshed, so it only works in trusted workspaces. Syntax highlighting always works.",
+      "restrictedConfigurations": [
+        "bikeshed.path",
+        "bikeshed.allowNonlocalFiles"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "The preview needs files on disk."
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "bikeshed",
+        "aliases": [
+          "Bikeshed"
+        ],
+        "extensions": [
+          ".bs"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "bikeshed",
+        "scopeName": "text.html.bikeshed",
+        "path": "./syntaxes/bikeshed.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "bikeshed.showPreviewToSide",
+        "category": "Bikeshed",
+        "title": "Open Preview to the Side",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "bikeshed.showPreview",
+        "category": "Bikeshed",
+        "title": "Open Preview",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "bikeshed.refreshPreview",
+        "category": "Bikeshed",
+        "title": "Refresh Preview",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "bikeshed.showSource",
+        "category": "Bikeshed",
+        "title": "Show Source",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "bikeshed.updateData",
+        "category": "Bikeshed",
+        "title": "Update Spec Data"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "bikeshed.showPreviewToSide",
+          "alt": "bikeshed.showPreview",
+          "when": "editorLangId == bikeshed && !isInDiffEditor",
+          "group": "navigation"
+        },
+        {
+          "command": "bikeshed.showSource",
+          "when": "activeWebviewPanelId == 'bikeshed.preview'",
+          "group": "navigation@1"
+        },
+        {
+          "command": "bikeshed.refreshPreview",
+          "when": "activeWebviewPanelId == 'bikeshed.preview'",
+          "group": "navigation@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "bikeshed.showPreview",
+          "when": "resourceLangId == bikeshed",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "bikeshed.showPreviewToSide",
+          "when": "editorLangId == bikeshed"
+        },
+        {
+          "command": "bikeshed.showPreview",
+          "when": "editorLangId == bikeshed"
+        },
+        {
+          "command": "bikeshed.refreshPreview",
+          "when": "editorLangId == bikeshed || activeWebviewPanelId == 'bikeshed.preview'"
+        },
+        {
+          "command": "bikeshed.showSource",
+          "when": "activeWebviewPanelId == 'bikeshed.preview'"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "bikeshed.showPreview",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorLangId == bikeshed"
+      },
+      {
+        "command": "bikeshed.showPreviewToSide",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorLangId == bikeshed"
+      }
+    ],
+    "configurationDefaults": {
+      "files.exclude": {
+        "**/.*.bikeshed-preview.bs": true
+      }
+    },
+    "configuration": {
+      "title": "Bikeshed",
+      "properties": {
+        "bikeshed.path": {
+          "type": "string",
+          "scope": "machine-overridable",
+          "default": "",
+          "markdownDescription": "Full path to the `bikeshed` program. Leave it empty to look for it on your `PATH`, then through Python."
+        },
+        "bikeshed.preview.updateOn": {
+          "type": "string",
+          "enum": [
+            "type",
+            "save"
+          ],
+          "enumDescriptions": [
+            "Update shortly after you stop typing, including unsaved changes.",
+            "Update when you save the file."
+          ],
+          "default": "type",
+          "description": "When the preview updates."
+        },
+        "bikeshed.preview.scrollPreviewWithEditor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scroll the preview when the editor scrolls."
+        },
+        "bikeshed.preview.scrollEditorWithPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scroll the editor when the preview scrolls."
+        },
+        "bikeshed.preview.doubleClickToSwitchToEditor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Double-click in the preview to go to that place in the source."
+        },
+        "bikeshed.allowNonlocalFiles": {
+          "type": "boolean",
+          "default": false,
+          "description": "Let specs include files from folders above their own (Bikeshed's --allow-nonlocal-files)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npx -y @vscode/vsce@4 package"
+  }
+}

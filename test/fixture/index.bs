@@ -1,0 +1,32 @@
+<pre class='metadata'>
+Title: Widget Test Spec
+Shortname: widget-test
+Level: 1
+Status: UD
+Group: CSSWG
+Work Status: exploring
+URL: https://example.com/
+Editor: Example Editor, Example Org https://example.org
+Abstract: A small spec for trying out the preview.
+</pre>
+
+Introduction {#intro}
+=====================
+
+A <dfn>widget</dfn> is a thing. See [=widget=] and [=no such term=].
+
+* one
+* two
+
+Details {#details}
+------------------
+
+Some *emphasis*, some `code` and a |variable|.
+
+<pre class=include>
+path: parts/extra.include
+</pre>
+
+## Heading without an id ##
+
+The end.

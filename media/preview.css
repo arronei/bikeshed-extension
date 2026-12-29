@@ -1,0 +1,29 @@
+html, body { height: 100%; margin: 0; padding: 0; }
+body { position: relative; overflow: hidden; }
+
+#frames { position: absolute; inset: 0; }
+#frames iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+#frames iframe.loading { visibility: hidden; }
+#first { padding: 1em 1.5em; color: var(--vscode-descriptionForeground); }
+
+#busy { position: absolute; z-index: 2; inset: 0 0 auto; height: 2px; overflow: hidden; visibility: hidden; }
+#busy.on { visibility: visible; }
+#busy::before { content: ""; display: block; width: 25%; height: 100%; background: var(--vscode-progressBar-background); animation: slide 1.4s linear infinite; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(500%); } }
+@media (prefers-reduced-motion: reduce) { #busy::before { width: 100%; animation: none; } }
+
+#error {
+  position: absolute; z-index: 1; inset: 0 0 auto; max-height: 60%; overflow: auto;
+  box-sizing: border-box; padding: 1em 1.5em;
+  color: var(--vscode-foreground); background: var(--vscode-editorWidget-background);
+  border-bottom: 1px solid var(--vscode-editorWidget-border, var(--vscode-contrastBorder, transparent));
+}
+#error[hidden] { display: none; }
+#error h1 { margin: 0 0 .5em; font-size: 1.2em; }
+#error pre { margin: 0 0 1em; white-space: pre-wrap; font-family: inherit; }
+#error button {
+  margin: 0 .5em .5em 0; padding: .4em .9em; border: 1px solid var(--vscode-button-border, transparent); border-radius: 2px; cursor: pointer;
+  font: inherit; color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground);
+}
+#error button:first-of-type { color: var(--vscode-button-foreground); background: var(--vscode-button-background); }
+#error button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }
