@@ -2,6 +2,8 @@
 
 Edit [Bikeshed](https://speced.github.io/bikeshed/) specs (`.bs` files) in VS Code with a live preview to the side, like the built-in Markdown preview.
 
+![A .bs file open in VS Code, with the built spec beside it.](images/preview.png)
+
 ## Features
 
 - **Preview to the side**: the preview button in the editor title bar, or `Ctrl+K V`. `Ctrl+Shift+V` opens it in the same column. (`Cmd` on macOS.)

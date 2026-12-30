@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bikeshed Preview</title>
+<meta name="description" content="A VS Code extension for editing Bikeshed (.bs) specs with a live preview to the side, scroll sync and Bikeshed's errors in place.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #fff; --panel: #f6f8fa; --line: #d1d9e0; --accent: #0969da; --on-accent: #fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --panel: #151b23; --line: #3d444d; --accent: #4493f8; --on-accent: #0d1117; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 32px; }
+  header img { width: 72px; height: 72px; }
+  header div { flex: 1 1 260px; }
+  h1 { margin: 0; font-size: 1.8rem; line-height: 1.2; }
+  h2 { margin: 32px 0 8px; font-size: 1.25rem; }
+  p { margin: 8px 0; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .muted { color: var(--muted); }
+  .button { display: inline-block; padding: 8px 16px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+  .shot { display: block; width: 100%; height: auto; margin: 24px 0; border: 1px solid var(--line); border-radius: 6px; }
+  code { font: 0.9em ui-monospace, "Cascadia Code", Consolas, monospace; overflow-wrap: anywhere; }
+  kbd { font: 0.85em ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+  li { margin: 4px 0; }
+  footer { margin-top: 40px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="">
+  <div>
+    <h1>Bikeshed Preview</h1>
+    <p class="muted">Edit <a href="https://speced.github.io/bikeshed/">Bikeshed</a> specs in VS Code with a live preview to the side.</p>
+  </div>
+  <a class="button" href="https://marketplace.visualstudio.com/items?itemName=arronei.bikeshed-extension">Install from the Marketplace</a>
+</header>
+
+<main>
+  <img class="shot" src="preview.png" width="1360" height="800" alt="VS Code with a .bs file on the left and the built spec on the right.">
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Updates as you type.</strong> The preview is Bikeshed's own output, built from what you've typed, saved or not.</li>
+    <li><strong>Scrolls with you.</strong> The editor and the preview stay in step both ways. Double-click in the preview to jump to the source.</li>
+    <li><strong>Shows Bikeshed's errors and warnings</strong> in the Problems panel, on the right line, including in included files.</li>
+    <li><strong>Highlights Bikeshed's syntax</strong>: metadata, headings and autolinks such as <code>[=term=]</code> and <code>{{Interface}}</code>.</li>
+  </ul>
+
+  <h2>Get started</h2>
+  <ol>
+    <li>Install <strong>Bikeshed Preview</strong> from VS Code's Extensions view, or run <code>code --install-extension arronei.bikeshed-extension</code>.</li>
+    <li>Open a <code>.bs</code> file.</li>
+    <li>Press <kbd>Ctrl</kbd>+<kbd>K</kbd>, let go, then press <kbd>V</kbd>. On macOS, start with <kbd>Cmd</kbd>+<kbd>K</kbd>.</li>
+  </ol>
+  <p>The preview runs Bikeshed on your computer, which needs <a href="https://www.python.org/downloads/">Python</a>. If Bikeshed isn't there, the preview offers to install it.</p>
+  <p>Installed from the Marketplace, the extension updates itself. Each version's <code>.vsix</code> is also on <a href="https://github.com/arronei/bikeshed-extension/releases">GitHub</a>.</p>
+</main>
+
+<footer>
+  <a href="https://github.com/arronei/bikeshed-extension#readme">Documentation</a> ·
+  <a href="https://github.com/arronei/bikeshed-extension/blob/main/CHANGELOG.md">What's new</a> ·
+  <a href="https://github.com/arronei/bikeshed-extension/issues">Report a problem</a> ·
+  <a href="https://buymeacoffee.com/arronei">Buy me a coffee</a>
+</footer>
+</body>
+</html>
