@@ -2,7 +2,7 @@
   "name": "bikeshed-extension",
   "displayName": "Bikeshed Preview",
   "description": "Edit Bikeshed (.bs) specs with a live preview to the side, like VS Code's Markdown preview.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "arronei",
   "author": {
     "name": "Arron Eicholz",

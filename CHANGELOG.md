@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- New icon: the Bikeshed logo, in blue.
+
 ## 0.1.0
 
 First release.
