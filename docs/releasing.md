@@ -22,6 +22,10 @@ CI signs in to the Marketplace with [Trusted Publishing](https://code.visualstud
 | Workflow filename | `ci.yml` |
 | Environment | leave empty |
 
+## The site
+
+[Pages](../.github/workflows/pages.yml) publishes `site/` to <https://arronei.github.io/bikeshed-extension/> on every change to it. One-time setup: in the repository's [Pages settings](https://github.com/arronei/bikeshed-extension/settings/pages), set **Source** to **GitHub Actions**.
+
 ## If you installed a `.vsix`
 
 VS Code may not update an extension that was installed from a file. Uninstall it, then install **Bikeshed Preview** from the Marketplace.
