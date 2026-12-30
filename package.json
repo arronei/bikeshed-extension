@@ -9,6 +9,10 @@
     "url": "https://github.com/arronei"
   },
   "license": "CC0-1.0",
+  "icon": "images/icon.png",
+  "sponsor": {
+    "url": "https://buymeacoffee.com/arronei"
+  },
   "private": true,
   "repository": {
     "type": "git",
@@ -211,6 +215,10 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "package": "npx -y @vscode/vsce@4 package"
+    "test:vscode": "node test/vscode/run.js",
+    "package": "npx -y @vscode/vsce@4 package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^4.0.0"
   }
 }

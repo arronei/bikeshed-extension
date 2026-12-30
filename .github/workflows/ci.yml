@@ -1,0 +1,80 @@
+# Tests every pull request and every push to main: the unit tests with real Bikeshed, then the preview in real
+# VS Code stable.
+# On main, when package.json's version has no GitHub Release yet, it then publishes that version: the .vsix
+# goes to the VS Code Marketplace first, then to a new GitHub Release (tag vX.Y.Z) with that version's notes
+# from CHANGELOG.md. VS Code updates everyone who installed from the Marketplace. CI never commits.
+# One-time setup: a Trusted Publishing policy for this repository and ci.yml, on the Marketplace's publisher
+# page (docs/releasing.md). There is no token to store or renew.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Never stop a release halfway
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install bikeshed
+      - run: npm ci
+      - run: npm test
+      - run: xvfb-run -a npm run test:vscode
+      - run: npm run package -- --out bikeshed-extension.vsix
+      # The release job publishes this exact file
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vsix
+          path: bikeshed-extension.vsix
+          if-no-files-found: error
+
+  release:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # the GitHub Release
+      id-token: write # Marketplace Trusted Publishing
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v7
+        with:
+          name: vsix
+      - name: Publish the version if it's new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if gh release view "v$v" >/dev/null 2>&1; then
+            echo "v$v is already released."
+            exit 0
+          fi
+          node scripts/release-notes.js "$v" > notes.md
+          vsix="bikeshed-extension-$v.vsix"
+          mv bikeshed-extension.vsix "$vsix"
+          # Marketplace first: if it fails, no release is made and the next run retries
+          if ! npx -y @vscode/vsce@4 publish --oidc --packagePath "$vsix" --skip-duplicate; then
+            echo "::error::v$v wasn't published. If the Marketplace refused the sign-in, check the Trusted Publishing policy (docs/releasing.md), then use Run workflow to try again."
+            exit 1
+          fi
+          gh release create "v$v" "$vsix" --title "v$v" --notes-file notes.md --target "$GITHUB_SHA"
