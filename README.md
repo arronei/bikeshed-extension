@@ -12,6 +12,10 @@ Edit [Bikeshed](https://speced.github.io/bikeshed/) specs (`.bs` files) in VS Co
 
 There is one preview, and it follows the `.bs` file you're editing.
 
+## Install
+
+Search for **Bikeshed Preview** in VS Code's Extensions view, or run `code --install-extension arronei.bikeshed-extension`. It's on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=arronei.bikeshed-extension), and VS Code keeps it up to date. Each version's `.vsix` is also on its [GitHub release](https://github.com/arronei/bikeshed-extension/releases). What's new: [CHANGELOG.md](CHANGELOG.md)
+
 ## Requirements
 
 The preview runs Bikeshed on your computer, which needs [Python](https://www.python.org/downloads/). If Bikeshed isn't there, the preview offers to install it, or you can [install it yourself](https://speced.github.io/bikeshed/#installing).
@@ -47,14 +51,20 @@ The stylesheets of W3C, CSSWG and WHATWG specs come from the web, so the preview
 
 ## Development
 
-There is no build step and there are no dependencies. Open the folder in VS Code and press `F5` to try the extension on `test/fixture`.
+There is no build step. Open the folder in VS Code and press `F5` to try the extension on `test/fixture`.
 
 ```powershell
-npm test          # Set BIKESHED_PATH if Bikeshed isn't on your PATH
-npm run package   # Makes the .vsix file
+npm test               # Set BIKESHED_PATH if Bikeshed isn't on your PATH
+npm install            # Once, before test:vscode
+npm run test:vscode    # Opens the preview in a separate copy of VS Code
+npm run package        # Makes the .vsix file
 ```
 
-To install the `.vsix`: Extensions view, `…` menu, **Install from VSIX…**
+Publishing a new version: [docs/releasing.md](docs/releasing.md)
+
+## Support
+
+If this extension helps you, you can [buy me a coffee](https://buymeacoffee.com/arronei).
 
 ## License
 
